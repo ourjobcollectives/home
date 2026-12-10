@@ -1,0 +1,41 @@
+/* Host bridge only. The pinned Atmosphere SDK and official UI are unmodified. */
+:root{--jc-at-speed:1;--jc-at-contour-period:16s;--at-panel-z:39}
+:root:not([data-at-contrast=true]){--at-bg:#F1F5F9;--at-surface:#fff;--at-surface-2:#E9EEFA;--at-text:#0A0F3C;--at-muted:#46516C;--at-border:#D9DEEA;--at-accent2:#9AAEE5}
+:root[data-theme=dark]:not([data-at-contrast=true]){--at-bg:#0B123B;--at-surface:#151E50;--at-surface-2:#202D74;--at-text:#F5F6FF;--at-muted:#B8C3E0;--at-border:#405186;--at-accent2:#566AE7}
+.at-shell{--jc-at-edge:24px;left:calc(max(var(--jc-at-edge),env(safe-area-inset-left,0px)) + var(--jc-at-left,0px));bottom:calc(max(var(--jc-at-edge),env(safe-area-inset-bottom,0px)) + var(--jc-at-clearance,0px));z-index:60}
+.at-shell .at-control-center{width:min(370px,calc(100vw - 2 * var(--jc-at-edge) - var(--jc-at-left,0px)));height:min(590px,calc(100dvh - 110px - var(--jc-at-clearance,0px) - env(safe-area-inset-bottom,0px)));max-height:calc(100dvh - 110px - var(--jc-at-clearance,0px) - env(safe-area-inset-bottom,0px))}
+.at-shell[hidden],:root[data-jc-at-access-overlap=true] #collectives-access{display:none!important}
+.at-shell .at-trigger{min-height:48px;min-width:48px}
+@media(max-width:820px){.at-shell{--jc-at-edge:16px}.at-shell .at-control-center{height:min(590px,calc(100dvh - 100px - var(--jc-at-clearance,0px) - env(safe-area-inset-bottom,0px)));max-height:calc(100dvh - 100px - var(--jc-at-clearance,0px) - env(safe-area-inset-bottom,0px))}}
+@media(hover:none){.at-shell .at-trigger:not([aria-expanded=true]) span{max-width:0;opacity:0;padding:0}.at-shell .at-trigger:not([aria-expanded=true]){gap:0}}
+/* Alternative backgrounds replace the contour canvas, not the site's original photos or content. */
+:root[data-jc-at-background]:not([data-jc-at-background=original]) :is(.contour-background,.jc-portal-contours){visibility:hidden!important;animation:none!important}
+:root[data-jc-at-background]:not([data-jc-at-background=original]) body{background:var(--at-bg)}
+:root[data-jc-at-background]:not([data-jc-at-background=original]) :is(.hero-role-builder,.tjc-why,.tjc-about,.tjc-faq,.tjc-service-guide,.tjc-scope){background:color-mix(in srgb,var(--at-bg) 64%,transparent)}
+:root[data-at-static=true] :is(.contour-background,.jc-portal-contours){animation:none!important}
+:root:not([data-at-static=true]) .contour-background{animation-duration:var(--jc-at-contour-period)!important}
+:root[data-at-scroll=native]{scroll-behavior:auto!important}
+:root[data-at-scroll=smooth]{scroll-behavior:smooth}
+/* Preserve original card styling until a user changes a surface control. */
+:root[data-jc-at-radius=true] [data-jc-at-card]{border-radius:var(--at-radius)!important}
+:root[data-jc-at-density=compact] [data-jc-at-card]{padding:10px!important}
+:root[data-jc-at-density=comfortable] [data-jc-at-card]{padding:16px!important}
+:root[data-jc-at-density=spacious] [data-jc-at-card]{padding:24px!important}
+:root[data-at-elevation=flat] [data-jc-at-card]{box-shadow:none!important}
+:root[data-at-elevation=raised] [data-jc-at-card]{box-shadow:var(--at-shadow)!important}
+:root[data-jc-at-glass=true] :is(.tjc-journey-step,.tjc-scope-grid article,.tjc-faq-list details,.tjc-proof-note,.jc-panel,.metric-card,.jc-link-card,.auth-panel,.jc-lock){background:color-mix(in srgb,var(--at-surface) calc(100% - var(--at-glass)*1%),transparent)!important}
+:root[data-jc-at-blur=true] [data-jc-at-card]{backdrop-filter:blur(var(--at-blur))}
+:root[data-jc-at-solid=true] :is(.tjc-journey-step,.tjc-scope-grid article,.tjc-faq-list details,.tjc-proof-note,.jc-panel,.metric-card,.jc-link-card,.auth-panel,.jc-lock){background:var(--at-surface)!important;backdrop-filter:none!important}
+:root[data-at-contrast=true] :is(.tjc-journey-step,.tjc-scope-grid article,.tjc-faq-list details,.tjc-proof-note,.jc-panel,.metric-card,.jc-link-card,.auth-panel,.jc-lock){color:var(--at-text)!important;border-color:var(--at-border)!important}
+:root[data-at-contrast=true] :is(.tjc-journey-step,.tjc-scope-grid article,.tjc-faq-list details,.tjc-proof-note,.jc-panel,.metric-card,.jc-link-card,.auth-panel,.jc-lock) :is(p,h2,h3,small,label,summary){color:var(--at-text)!important}
+[data-jc-at-font]{font-size:calc(var(--jc-at-font) * var(--at-font-scale))!important}
+:root[data-at-hover=false] :is(.tjc-journey-step,.tjc-scope-grid article,.jc-link-card,.button,.jc-btn,.role-choice):hover{translate:none!important;transform:none!important;filter:none!important}
+:root[data-at-static=true] :is(main,header,footer,#portal-app,#collectives-access) *, :root[data-at-static=true] #collectives-access{animation-duration:0.001ms!important;animation-iteration-count:1!important;transition-duration:0.001ms!important;scroll-behavior:auto!important}
+/* Static preference suppresses motion but does not hide content. */
+:root[data-at-static=true] .reveal{opacity:1!important;filter:none!important}
+:root[data-at-static=true] #collectives-access{animation:none!important}
+:root[data-at-reveal=false] .reveal{opacity:1!important;filter:none!important;animation:none!important}
+:root[data-at-focus=true] [data-at-distraction]{display:none!important}
+:root[data-at-reading=true] [data-at-reading] p{line-height:1.8!important;max-width:72ch}
+:root[data-at-fallback=true] :is(.hero-role-builder,.site-header,.auth-panel,.jc-panel,.jc-topbar,[data-jc-at-card]){transition:background-color var(--at-duration) ease,color var(--at-duration) ease,border-color var(--at-duration) ease!important}
+

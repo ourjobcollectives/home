@@ -1,0 +1,25 @@
+initial {'v': '2.0.0', 'theme': 'light', 'accent': '#2474ED', 'shell': 1, 'access': 1}
+quick tiles 4
+advanced navigation passed
+theme reveal: dark
+host effects {'bg': 'mesh', 'canvas': 'hidden', 'radius': '25px', 'padding': '10px', 'blur': 'blur(8px)', 'font': True, 'gravity': 'true', 'reading': 'true'}
+persistence and eco passed
+login.html loaded
+login quick toggle: dark
+privacy.html loaded
+terms.html loaded
+client-portal.html loaded
+talent-portal.html loaded
+hr-portal.html loaded
+management-portal.html loaded
+responsive 768 {'x': 16, 'y': 362, 'width': 370, 'height': 590}
+booking 768 {'x': 16, 'y': 960, 'width': 138.828125, 'height': 48} None
+responsive 390 {'x': 16, 'y': 182, 'width': 358, 'height': 590}
+booking 390 {'x': 16, 'y': 721, 'width': 48, 'height': 48} {'x': 14, 'y': 779, 'width': 362, 'height': 51}
+responsive 320 {'x': 16, 'y': 28, 'width': 288, 'height': 468}
+booking 320 {'x': 16, 'y': 445, 'width': 48, 'height': 48} {'x': 14, 'y': 503, 'width': 292, 'height': 51}
+keyboard and existing role selection passed
+reduced motion passed
+page errors: []
+
+Navbar cleanup revision: static checks on all eight HTML pages and dynamic portal topbar; JS syntax checks passed; Chromium in-memory homepage preview at 1440x900 and 390x844 verified no navbar toggle, Light/Dark/System controls in Atmosphere, and retained Collectives access. No page errors. Direct browser file navigation blocked; live deployment and authenticated portals not tested.

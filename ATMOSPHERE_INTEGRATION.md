@@ -1,0 +1,24 @@
+# Job Collectives — Atmosphere SDK v2.0.0 integration
+
+Base: the user-supplied Job Collectives website archive with Universal Collectives Access already integrated. All eight root HTML documents are retained. No hosting, database, or credentials have been changed.
+
+## Deployment
+
+Extract the deployment ZIP and upload its contents (not an enclosing directory) to the existing GitHub Pages repository root. Serve over HTTPS. `index.html` remains the homepage. The SDK is pinned at `assets/atmosphere/2.0.0/`; its three original distribution files are byte-identical to the supplied SDK. The supplied README is alongside them. Host adaptation lives in `css/atmosphere-host.css`, `js/atmosphere-host.js` and `js/atmosphere-migrate.js`.
+
+## Host connections
+
+- The SDK owns Light/Dark/System and appearance transitions; appearance controls are now available only in the Atmosphere panel; header, login and workspace topbar toggles have been removed. Old active theme writers, radial transitions and profile appearance/text-size controls have been replaced. The profile page opens Atmosphere instead. Old `tjc-theme` and supported text size values migrate locally on first adoption; the official SDK owns subsequent persistence.
+- Original contour visuals are retained by default. Alternative SDK background selections replace the contour layer; original contour motion obeys intensity/speed and Eco/reduced motion. The website's photos, original branding and layout are preserved by default. Alternate gallery styles are optional, not a forced galaxy theme.
+- Surface settings alter selected ordinary cards and login/portal surfaces. Brand-specific artwork and important buttons keep their original design. Text scaling applies to mapped content, reading mode to reading sections, focus mode to decorative items only. High contrast/reduced transparency affect mapped surfaces and the SDK interface, not every hardcoded host color.
+- Motion settings govern SDK opt-in scroll/hover effects, the host contour engine and selected existing scripted interactions. Physics is enabled only on the homepage, and applies to decorative elements (not form controls or operational content); it is disabled in login/legal/portal pages. The floating and gravity effects are bounded decorative translations, not a physics simulation. Some legacy CSS animation timings remain product-owned.
+- The official SDK supports sound/ambient noise and vibration where permitted by the browser/device. Sound is off by default; haptics and audio hardware output were not physically verified.
+- The SDK launcher is positioned bottom-left, and moves above the mobile booking bar. It hides during menus/dialogs and small-screen editing; on wide authenticated portal layouts it sits at the lower-left of the main workspace to avoid covering sidebar actions. The Universal Collectives Access button remains at the bottom-right. The source uses the original SVG artwork and same verified parent destination. A panel collision guard avoids overlapping launchers.
+- Preferences are shared among the eight pages on the same origin. No Nexus account-level sync adapter is installed; cross-origin/account synchronization needs a separate authenticated backend. No change to existing lead intake or authentication configuration was made.
+
+## Verification scope
+
+The original SDK's unit suite passed all 10 logic groups. Integration checks used headless Chromium with actual local HTML, styles, scripts and images inlined because browser navigation (including localhost and file URLs) is restricted in the test environment. A shared in-memory localStorage fixture tested saving and restoring across page renders; real origin persistence must be checked after deployment. The external Supabase CDN and ES module lead integration were omitted from the test fixture, not from the deployment source. Eight pages rendered; four portals showed their expected configuration-required state. Desktop 1440x900, tablet 768x1024, mobile 390x844 and compact mobile 320x568 were tested. Keyboard open/close, advanced navigation, dark transition, background switching, mapped radius/density/blur/font, booking bar clearance, reduced motion, Eco, preference restore, existing role selection and login quick toggle passed. No page errors were captured in those fixtures. No live network navigation, real Supabase account sign-in, screen-reader audit, physical devices, Safari/Firefox, audio hardware, or frame-rate benchmark was performed. The existing Supabase publishable key is empty and Nexus lead intake is disabled; these pre-existing configuration requirements remain. See SDK README for feature coverage and limits.
+
+## Navbar cleanup revision
+Removed standalone appearance buttons from the homepage, login, legal pages and dynamically rendered workspace topbars. The official Atmosphere SDK distribution is unchanged.

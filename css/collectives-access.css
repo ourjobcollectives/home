@@ -1,0 +1,37 @@
+/* Universal Collectives access: scoped, reusable, no dependencies. */
+#collectives-access {
+  --uca-clearance:0px; --uca-edge:24px; --uca-size:48px;
+  position:fixed; z-index:30;
+  right:max(var(--uca-edge),env(safe-area-inset-right,0px));
+  bottom:calc(max(var(--uca-edge),env(safe-area-inset-bottom,0px)) + var(--uca-clearance));
+  display:inline-flex; align-items:center; justify-content:flex-start; gap:0;
+  box-sizing:border-box; height:var(--uca-size); width:var(--uca-size);
+  max-width:calc(100vw - 2 * var(--uca-edge) - env(safe-area-inset-right,0px));
+  padding:7px; border:1px solid rgba(143,112,195,.38); border-radius:999px;
+  background:rgba(38,29,60,.94); color:#fff; box-shadow:0 4px 16px rgba(26,15,45,.18);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  text-decoration:none; text-transform:none; font:600 13px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:0; white-space:nowrap; overflow:hidden; isolation:isolate;
+  transition:width .3s cubic-bezier(.22,1,.36,1),padding .3s,gap .3s,border-color .2s,box-shadow .2s,transform .2s,bottom .2s;
+  animation:uca-arrive .48s cubic-bezier(.22,1,.36,1) both;
+}
+#collectives-access .uca-mark {display:block;flex:0 0 32px;width:32px;height:32px;max-width:none;object-fit:contain;margin:0;padding:0;border:0;}
+#collectives-access .uca-label {display:block;flex:0 0 auto;opacity:0;transform:translateX(-4px);transition:opacity .18s,transform .24s;}
+#collectives-access:visited {color:#fff;}
+#collectives-access:focus-visible {outline:2px solid #B57AFF;outline-offset:3px;width:221px;gap:8px;padding-right:13px;border-color:#B57AFF;color:#fff;}
+#collectives-access:focus-visible .uca-label {opacity:1;transform:none;}
+@media (hover:hover) and (pointer:fine) {
+  #collectives-access:hover {width:221px;gap:8px;padding-right:13px;border-color:rgba(185,154,242,.75);box-shadow:0 7px 20px rgba(26,15,45,.24);transform:translateY(-2px);color:#fff;}
+  #collectives-access:hover .uca-label {opacity:1;transform:none;transition-delay:.07s;}
+}
+:root[data-theme="dark"] #collectives-access, :root.dark #collectives-access, [data-theme="dark"] #collectives-access {background:rgba(34,26,51,.95);border-color:rgba(181,122,255,.42);box-shadow:0 4px 16px rgba(0,0,0,.3);}
+@media (max-width:820px) {
+  #collectives-access {--uca-edge:16px;}
+  body:has(.mobile-booking:not(.is-hidden)) #collectives-access:not([data-uca-managed]) {--uca-clearance:60px;}
+}
+@media (max-width:260px) {#collectives-access:focus-visible,#collectives-access:hover {width:var(--uca-size);padding:7px;gap:0;} #collectives-access .uca-label {display:none;}}
+body.menu-open #collectives-access,#collectives-access[hidden] {display:none!important;}
+body:has(.modal-backdrop:not([hidden]),.sidebar-scrim.is-visible,dialog[open]) #collectives-access {display:none!important;}
+@keyframes uca-arrive {from{opacity:0;filter:blur(7px);}to{opacity:1;filter:blur(0);}}
+@media (prefers-reduced-motion:reduce) {#collectives-access,#collectives-access .uca-label {animation:none!important;transition:none!important;transform:none!important;}}
+@media (forced-colors:active) {#collectives-access,#collectives-access:visited,#collectives-access:focus-visible {border:1px solid ButtonText;background:ButtonFace;color:ButtonText;}#collectives-access:focus-visible {outline:2px solid Highlight;}}

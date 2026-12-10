@@ -1,0 +1,2 @@
+/* One-time migration to Atmosphere's official product-scoped store. */
+(()=>{try{const k='collectives.atmosphere.v1:job-collectives';if(localStorage.getItem(k)||localStorage.getItem('collectives.atmosphere.appearance.v1'))return;const t=localStorage.getItem('tjc-theme'),n=Number(localStorage.getItem('tjc-v11-text'));let p={};if(t==='light'||t==='dark')p.appearance=t;if(n>=85&&n<=150)p.textScale=n;if(Object.keys(p).length)localStorage.setItem(k,JSON.stringify(p));}catch{}})();
