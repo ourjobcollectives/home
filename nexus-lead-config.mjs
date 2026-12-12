@@ -1,6 +1,7 @@
 // Public configuration. Never add private keys here.
 export default {
   "enabled": false,
+  "privacyNoticeUrl": "https://ourcollectives.github.io/home/inquiry-privacy.html",
   "websiteId": "92a534a0-c513-4caf-bebd-f06396aaaee1",
   "websiteOrigin": "https://ourjobcollectives.github.io",
   "endpoint": "https://wkejqpvecvqxvmuumkrb.supabase.co/functions/v1/nexus-website-leads",
