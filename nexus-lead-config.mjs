@@ -1,8 +1,9 @@
 // Public configuration. Never add private keys here.
 export default {
-  "enabled": false,
+  "enabled": true,
+  "privacyNoticeUrl": "https://ourcollectives.github.io/home/inquiry-privacy.html",
   "websiteId": "92a534a0-c513-4caf-bebd-f06396aaaee1",
-  "websiteOrigin": "https://jobcollectives.github.io",
+  "websiteOrigin": "https://ourjobcollectives.github.io",
   "endpoint": "https://wkejqpvecvqxvmuumkrb.supabase.co/functions/v1/nexus-website-leads",
   "turnstileSiteKey": "0x4AAAAAAGee9CSTP0ixB04I",
   "formSelector": "#contact-form",
@@ -42,5 +43,6 @@ export default {
       }
     ]
   },
-  "legacyNoticeSelectors": []
+  "legacyNoticeSelectors": [],
+  "honeypot": ""
 };
