@@ -18,7 +18,8 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape') closeMenu(true);
   if(e.key === 'Tab' && nav?.classList.contains('is-open')) {
-    const items = [menuButton, ...nav.querySelectorAll('a'), ...document.querySelectorAll('.nav-actions a')];
+    const items = [menuButton, ...nav.querySelectorAll('a'), ...document.querySelectorAll('.nav-actions a,.nav-actions button')].filter(el=>el?.getClientRects().length && getComputedStyle(el).visibility!=='hidden');
+    if(!items.length) return;
     const first = items[0], last = items.at(-1);
     if(e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     if(!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }

@@ -39,3 +39,16 @@
 :root[data-at-reading=true] [data-at-reading] p{line-height:1.8!important;max-width:72ch}
 :root[data-at-fallback=true] :is(.hero-role-builder,.site-header,.auth-panel,.jc-panel,.jc-topbar,[data-jc-at-card]){transition:background-color var(--at-duration) ease,color var(--at-duration) ease,border-color var(--at-duration) ease!important}
 
+
+/* The original Atmosphere SDK owns this always-visible quick theme control. */
+.nav-actions .theme-button[data-at-toggle]{min-width:58px;min-height:44px;height:44px!important;justify-content:flex-start;padding:4px;box-shadow:none}
+.nav-actions .theme-button[data-at-toggle]>span{width:29px;height:29px;flex:0 0 29px}
+.nav-actions .theme-button .theme-sun{display:none}
+.nav-actions .theme-button .theme-moon{display:block}
+:root[data-theme=dark] .nav-actions .theme-button[data-at-toggle]>span{transform:translateX(14px)}
+:root[data-theme=dark] .nav-actions .theme-button .theme-sun{display:block}
+:root[data-theme=dark] .nav-actions .theme-button .theme-moon{display:none}
+:root[data-at-contrast=true] .nav-actions .theme-button[data-at-toggle]{border:2px solid var(--at-text);background:var(--at-surface);color:var(--at-text)}
+.nav-actions .theme-button[data-at-toggle]:focus-visible{outline:3px solid var(--at-ink,#2474ED);outline-offset:3px}
+@media(max-width:600px){.nav-actions .theme-button[data-at-toggle]{width:58px!important;min-width:58px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.nav-actions .theme-button[data-at-toggle],.nav-actions .theme-button[data-at-toggle]>span{transition:none!important}}
