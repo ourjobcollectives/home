@@ -77,8 +77,8 @@ if(booking && inquiry && hero) {
   bookingObserver.observe(hero);
   bookingObserver.observe(inquiry);
 }
-let selectedPlan = '';
 const form = document.querySelector('#contact-form');
+const planField = form?.querySelector('[name=selected_plan]');
 form?.addEventListener('submit', e => {
   e.preventDefault();
   if (!form.reportValidity()) return;
@@ -89,7 +89,8 @@ form?.addEventListener('submit', e => {
   const body = [
     'Job Collectives — Discovery Inquiry',
     '',
-    'Selected Plan: ' + (selectedPlan || 'Not selected'),
+    'Selected Plan: ' + (planField?.value || 'Not selected'),
+    'Scale Team Estimate: ' + (value('scale_estimate') || 'Not selected'),
     'Name: ' + value('firstName') + ' ' + value('lastName'),
     'Business Email: ' + value('email'),
     'Business: ' + value('company'),
@@ -180,15 +181,21 @@ roleChoices.forEach(button => button.addEventListener('click', () => selectRole(
 const priceCards = document.querySelectorAll('[data-plan-card]');
 const planLinks = document.querySelectorAll('.plan-select');
 const pricingStatus = document.querySelector('.pricing-selection-status');
-planLinks.forEach(link => link.addEventListener('click', event => {
-  event.preventDefault();
-  selectedPlan = link.dataset.plan || '';
+function syncSelectedPlan() {
+  const selectedPlan = planField?.value || '';
   priceCards.forEach(card => card.classList.toggle('is-selected', card.dataset.planCard === selectedPlan));
   planLinks.forEach(item => {
-    if(item === link) item.setAttribute('aria-current', 'true');
+    if(item.dataset.plan === selectedPlan) item.setAttribute('aria-current', 'true');
     else item.removeAttribute('aria-current');
   });
-  if(pricingStatus) pricingStatus.textContent = `${selectedPlan} selected. Continue below to request your discovery call.`;
+  if(pricingStatus) pricingStatus.textContent = selectedPlan ? `${selectedPlan} selected. Continue below to request your discovery call.` : 'Choose a package to discuss. Pricing and deliverables are confirmed in a written proposal.';
+}
+planField?.addEventListener('change', syncSelectedPlan);
+form?.addEventListener('reset', () => setTimeout(syncSelectedPlan, 0));
+planLinks.forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  if(planField) planField.value = link.dataset.plan || '';
+  syncSelectedPlan();
   const card = link.closest('.price-card');
   if(card && atHostMotion()) {
     card.getAnimations().forEach(animation => animation.cancel());

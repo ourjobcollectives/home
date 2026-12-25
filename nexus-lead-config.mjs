@@ -18,6 +18,13 @@ export default {
     "consent": "nexus_consent",
     "message": [
       {
+        "name": "selected_plan",
+        "label": "Plan to discuss"
+      },
+      {"name":"scale_team_size","label":"Scale team size"},
+      {"name":"scale_specialist_upgrades","label":"Scale specialist upgrades"},
+      {"name":"scale_estimate","label":"Scale planning estimate"},
+      {
         "name": "businessType",
         "label": "businessType"
       },

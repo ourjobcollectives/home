@@ -124,7 +124,7 @@ section[id]{scroll-margin-top:95px}
 .pricing-heading{display:flex;justify-content:space-between;align-items:end;gap:50px}
 .pricing-heading h2{margin:0}
 .pricing-heading>p{font-size:16px;color:var(--muted);max-width:390px;margin:0 0 5px}
-.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:45px}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:45px}
 .price-card{display:flex;flex-direction:column;border:1px solid #B7C0D5;border-radius:8px;background:var(--white);padding:28px}
 .price-card.featured{border:2px solid var(--ultra);padding:27px}
 .plan-type{font-size:12px;color:var(--muted);margin:0 0 9px}
@@ -396,3 +396,13 @@ main,.site-footer{position:relative;z-index:1}
 :root[data-theme=dark] .talent-bridge{background:rgba(16,24,74,.92)}
 
 @media(prefers-reduced-motion:reduce){.contour-background{opacity:.72}}
+
+/* Four pricing tiers retain two columns for intermediate widths. */
+@media (min-width:601px) and (max-width:1120px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.specialist-calculator{position:relative;z-index:2;border:1px solid var(--line);border-radius:8px;margin-top:24px;padding:24px;background:var(--white);color:var(--navy)}
+.specialist-calculator h3{font-size:24px;margin:8px 0}
+.specialist-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.15fr);align-items:end;gap:16px;margin-top:20px}
+.specialist-controls label,.specialist-total{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.specialist-controls select{padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--white);color:var(--navy);font:inherit;width:100%;min-width:0}
+.specialist-total strong{font-size:24px}.specialist-total small,.specialist-disclaimer{font-size:12px}.specialist-disclaimer{margin-top:12px}.specialist-controls button{grid-column:1/-1;justify-self:start}
+@media(max-width:600px){.specialist-controls{grid-template-columns:1fr}.specialist-controls button{width:100%}.specialist-calculator{padding:18px}}

@@ -18,12 +18,14 @@
       sales: {label:'Sales & CRM',short:'Sales and CRM support'},
       marketing: {label:'Marketing operations',short:'Marketing and creative support'},
       support: {label:'Customer support',short:'Customer support'},
-      multi: {label:'Multiple roles / not sure yet',short:'Several specialist roles'}
+      specialist: {label:'Specialist role / tailored scope',short:'A specialized or advanced role'},
+      multi: {label:'Multiple roles / not sure yet',short:'Several support roles'}
     };
     const plans = {
-      Foundation: {price:'$850–$1,200 USD / month',hours:'Up to 20 hours per week',position:'Focused part-time support'},
-      Growth: {price:'$1,200–$2,000 USD / month',hours:'Around 40 hours per week',position:'One dedicated full-time role'},
-      Scale: {price:'$3,000–$5,500 USD / month',hours:'2–4 specialists, subject to scope',position:'Coordinated multi-role support'}
+      Foundation: {price:'$995 USD / month',hours:'Up to 20 planned hours per week',position:'Focused part-time generalist support'},
+      Growth: {price:'$1,595 USD / month',hours:'40 planned hours per week',position:'One dedicated generalist role'},
+      Specialist: {price:'From $1,950 USD / month',hours:'40 planned hours/week for standard scope',position:'Growth + $355 specialist upgrade'},
+      Scale: {price:'From $3,200 USD / month',hours:'2–4 roles, subject to individual costing',position:'Coordinated multi-role support; +$355 per upgraded role'}
     };
     const esc = val => String(val).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     let latest = null;
@@ -34,11 +36,12 @@
       const role = String(data.get('matchRole') || '');
       const hours = String(data.get('matchHours') || '');
       const timezone = String(data.get('matchTimezone') || '');
-      const chosen = (role === 'multi' || hours === 'team') ? 'Scale' : hours === 'full' ? 'Growth' : 'Foundation';
+      const chosen = (role === 'multi' || hours === 'team') ? 'Scale' : role === 'specialist' ? 'Specialist' : hours === 'full' ? 'Growth' : 'Foundation';
       const info = plans[chosen];
       latest = {role, hours, timezone, plan:chosen};
       const capacityReason = chosen === 'Scale'
-        ? 'Multiple roles or team coverage need a tailored allocation. We will confirm how many specialists and hours are actually required.'
+        ? 'Choose 2–4 roles and add $355/month per existing role upgraded to Specialist. We will confirm each role, hours and scope.'
+        : chosen === 'Specialist' ? 'The standard upgrade adds $355 to Growth ($1,950 total); specialized scope, hours and unusually costly roles require written confirmation.'
         : esc(info.hours) + ' aligns with the weekly workload you selected.';
       const reasons = [
         esc(details[role].short) + ' is your primary need.',
@@ -55,7 +58,7 @@
         <div class="tjc-rec-actions"><button class="tjc-rec-cta" type="button" id="tjc-match-apply">Use this in my inquiry ↗</button><button class="tjc-rec-reset" type="button" id="tjc-match-reset">Start over</button></div>`;
       // Avoid injecting user-entered data into HTML outside escaped text.
       const viewportResult = document.getElementById('tjc-match-result');
-      if (viewportResult && window.innerWidth < 901) viewportResult.scrollIntoView({behavior:'smooth',block:'nearest'});
+      if (viewportResult && window.innerWidth < 901) viewportResult.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',block:'nearest'});
       document.getElementById('tjc-match-apply')?.addEventListener('click', applyRecommendation);
       document.getElementById('tjc-match-reset')?.addEventListener('click', () => {
         matchForm.reset(); latest=null;
@@ -87,7 +90,7 @@
       const challenge=inquiry.elements.challenge;
       if (challenge && !challenge.value.trim()) challenge.value = 'VA fit check: ' + latest.plan + ' suggested for ' + details[latest.role].short.toLowerCase() + '. Please confirm scope, hours, schedule and availability.';
       // Scroll immediately (the existing plan selector also scrolls after its animation).
-      document.getElementById('inquiry')?.scrollIntoView({behavior:'smooth',block:'start'});
+      document.getElementById('inquiry')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',block:'start'});
     }
   }
   const tabs = Array.from(document.querySelectorAll('[data-ops-tab]'));
