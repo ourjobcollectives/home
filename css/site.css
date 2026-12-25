@@ -399,10 +399,18 @@ main,.site-footer{position:relative;z-index:1}
 
 /* Four pricing tiers retain two columns for intermediate widths. */
 @media (min-width:601px) and (max-width:1120px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.specialist-calculator{position:relative;z-index:2;border:1px solid var(--line);border-radius:8px;margin-top:24px;padding:24px;background:var(--white);color:var(--navy)}
+.specialist-calculator{position:relative;z-index:2;border:1px solid var(--at-border,var(--line));border-radius:8px;margin-top:24px;padding:24px;background:var(--at-surface,var(--white));color:var(--at-text,var(--navy))}
 .specialist-calculator h3{font-size:24px;margin:8px 0}
 .specialist-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.15fr);align-items:end;gap:16px;margin-top:20px}
 .specialist-controls label,.specialist-total{display:flex;flex-direction:column;gap:8px;font-size:13px}
-.specialist-controls select{padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--white);color:var(--navy);font:inherit;width:100%;min-width:0}
+.specialist-controls select{padding:12px;border:1px solid var(--at-border,var(--line));border-radius:6px;background:var(--at-surface-2,var(--snow));color:var(--at-text,var(--navy));font:inherit;width:100%;min-width:0;min-height:44px}
 .specialist-total strong{font-size:24px}.specialist-total small,.specialist-disclaimer{font-size:12px}.specialist-disclaimer{margin-top:12px}.specialist-controls button{grid-column:1/-1;justify-self:start}
 @media(max-width:600px){.specialist-controls{grid-template-columns:1fr}.specialist-controls button{width:100%}.specialist-calculator{padding:18px}}
+
+/* Keep every Scale estimate label and control readable in the official appearance modes. */
+.specialist-calculator h3,.specialist-calculator .specialist-total strong,.specialist-calculator .specialist-controls select{color:var(--at-text,var(--navy))}
+.specialist-calculator p:not(.section-label),.specialist-calculator .specialist-controls label,.specialist-calculator .specialist-total>span,.specialist-calculator .specialist-total small{color:var(--at-muted,var(--muted))}
+.specialist-calculator .specialist-controls select:focus-visible{outline:3px solid var(--at-ink,var(--ultra));outline-offset:2px}
+:root[data-theme=dark] .specialist-calculator .specialist-controls select{color-scheme:dark}
+:root[data-theme=dark] .specialist-calculator .specialist-controls select option{color:var(--at-text,#F5F6FF);background:var(--at-surface-2,#202D74)}
+:root[data-at-contrast=true] .specialist-calculator :is(p,label,span,strong,small,h3,select){color:var(--at-text)!important}
