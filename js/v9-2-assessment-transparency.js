@@ -9,6 +9,10 @@
     }, {threshold:0.01});
     matchVisibility.observe(matchSection);
   }
+  const priceSection=document.getElementById('pricing');
+  if(priceSection&&'IntersectionObserver' in window){
+    new IntersectionObserver(entries=>document.body.classList.toggle('tjc-pricing-visible',entries.some(e=>e.isIntersecting)),{threshold:.01}).observe(priceSection);
+  }
   const matchForm = document.getElementById('tjc-match-form');
   const result = document.getElementById('tjc-match-result-body');
   const inquiry = document.getElementById('contact-form');
@@ -29,9 +33,81 @@
     };
     const esc = val => String(val).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     let latest = null;
+    const initialResult=result.innerHTML;
+    const steps=Array.from(matchForm.querySelectorAll('[data-fit-step]'));
+    const progress=document.getElementById('fit-progress');
+    const back=document.getElementById('fit-back');
+    const next=document.getElementById('fit-next');
+    const submit=matchForm.querySelector('[type="submit"]');
+    let step=0;
+    const labels=['Your needs','Weekly capacity','Working schedule'];
+    const scrollBehavior=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.matches('[data-at-static="true"]')?'auto':'smooth';
+    const showStep=(index,focus=true)=>{
+      step=index;
+      steps.forEach((el,i)=>{el.hidden=i!==step;});
+      progress.hidden=false;
+      document.getElementById('fit-step-label').textContent='Step '+(step+1)+' of 3 · '+labels[step];
+      progress.querySelectorAll('li').forEach((li,i)=>{
+        if(i===step)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');
+        li.classList.toggle('is-complete',i<step);
+      });
+      back.hidden=step===0;next.hidden=step===2;submit.hidden=step!==2;
+      if(focus){ const heading=steps[step].querySelector('legend,.tjc-match-label');heading?.focus();heading?.scrollIntoView({behavior:scrollBehavior(),block:'nearest'}); }
+    };
+    const filterHours=()=>{
+      const role=matchForm.elements.matchRole.value;
+      const hours=[...matchForm.querySelectorAll('input[name="matchHours"]')];
+      for(const control of hours){
+        // Every scope can be discussed; only standard published plans are recommended by this check.
+        const allowed=role==='multi'?control.value==='team':role==='specialist'?control.value!=='part':true;
+        control.disabled=!allowed;
+        control.closest('label').hidden=!allowed;
+        if(!allowed)control.checked=false;
+      }
+      const note=document.getElementById('fit-capacity-note');
+      if(note){
+        note.hidden=role!=='multi'&&role!=='specialist';
+        note.textContent=role==='specialist'?'The standard Specialist plan starts at 40 planned hours per week. Other capacity or unusually costly roles can be discussed in a proposal.':'Scale is designed for multiple roles. You can configure team size and upgrades after your fit check.';
+      }
+      if(role==='multi'){
+        const team=hours.find(c=>c.value==='team'); if(team)team.checked=true;
+      }
+    };
+    const clearResult=()=>{if(latest){latest=null;result.innerHTML=initialResult;}};
+    const goNext=()=>{
+      const required=steps[step].querySelector('input[type="radio"]:not([disabled])');
+      if(required&&!required.checkValidity()){required.reportValidity();required.focus();return;}
+      if(step===0){
+        if(!matchForm.elements.matchRole.value){required?.focus();return;}
+        filterHours();
+      }
+      if(step===1&&!matchForm.elements.matchHours.value){
+        matchForm.querySelector('input[name="matchHours"]:not([disabled])')?.focus();return;
+      }
+      showStep(Math.min(2,step+1));
+    };
+    if(steps.length===3&&progress&&back&&next&&submit){
+      matchForm.noValidate=true;
+      next.addEventListener('click',goNext);
+      back.addEventListener('click',()=>{clearResult();showStep(Math.max(0,step-1));});
+      matchForm.addEventListener('change',event=>{
+        clearResult();if(event.target.name==='matchRole')filterHours();
+      });
+      matchForm.addEventListener('reset',()=>setTimeout(()=>{latest=null;result.innerHTML=initialResult;filterHours();showStep(0);},0));
+      showStep(0,false);
+    }
+    // Open the actual Scale estimator when recommended instead of showing every package.
+    const openScale=()=>{
+      const config=document.getElementById('scale-config');
+      if(config){config.open=true;config.scrollIntoView({behavior:scrollBehavior(),block:'start'});document.getElementById('specialist-title')?.focus({preventScroll:true});}
+    };
+    document.querySelectorAll('[data-scale-open]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();openScale();}));
+    if(location.hash==='#scale-config')document.getElementById('scale-config').open=true;
     matchForm.addEventListener('submit', event => {
       event.preventDefault();
-      if (!matchForm.reportValidity()) return;
+      if (steps.length===3&&step!==2){goNext();return;}
+      if (!matchForm.elements.matchRole.value){showStep(0);return;}
+      if (!matchForm.elements.matchHours.value){showStep(1);return;}
       const data = new FormData(matchForm);
       const role = String(data.get('matchRole') || '');
       const hours = String(data.get('matchHours') || '');
@@ -50,27 +126,28 @@
       ];
       result.innerHTML = `
         <span class="tjc-rec-eyebrow">YOUR STARTING PLAN</span>
-        <h3>${esc(chosen)}.</h3>
+        <h3 tabindex="-1">${esc(chosen)}.</h3>
         <div class="tjc-rec-pill">${esc(info.position)}</div>
         <div class="tjc-rec-price">${esc(info.price)}</div>
         <ul class="tjc-rec-reasons">${reasons.map(reason => '<li>' + reason + '</li>').join('')}</ul>
         <p class="tjc-rec-disclaimer">This is a planning suggestion, not a quote, availability confirmation, staffing commitment, or guarantee. Your final package is based on the agreed scope and service terms.</p>
-        <div class="tjc-rec-actions"><button class="tjc-rec-cta" type="button" id="tjc-match-apply">Use this in my inquiry ↗</button><button class="tjc-rec-reset" type="button" id="tjc-match-reset">Start over</button></div>`;
+        <div class="tjc-rec-actions">${chosen==='Scale'?'<button class="tjc-rec-cta" type="button" id="tjc-match-configure">Customize my Scale team ↗</button>':''}<button class="tjc-rec-cta" type="button" id="tjc-match-apply">Use this in my inquiry ↗</button><button class="tjc-rec-reset" type="button" id="tjc-match-reset">Start over</button></div>`;
       // Avoid injecting user-entered data into HTML outside escaped text.
       const viewportResult = document.getElementById('tjc-match-result');
       if (viewportResult && window.innerWidth < 901) viewportResult.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',block:'nearest'});
+      result.querySelector('h3')?.focus({preventScroll:true});
+      document.getElementById('tjc-match-configure')?.addEventListener('click',openScale);
       document.getElementById('tjc-match-apply')?.addEventListener('click', applyRecommendation);
       document.getElementById('tjc-match-reset')?.addEventListener('click', () => {
-        matchForm.reset(); latest=null;
-        result.innerHTML = '<span class="tjc-match-result-star" aria-hidden="true">✳</span><h3>Less guessing.<br>More getting things done.</h3><p>Answer three questions and we\'ll suggest a starting plan for your workload.</p><div class="tjc-match-result-line" aria-hidden="true"></div><p class="tjc-match-result-steps">A recommendation, not a commitment.</p>';
-        matchForm.querySelector('input[name="matchRole"]')?.focus();
+        matchForm.reset();
       });
     });
-    function applyRecommendation() {
+    document.getElementById('scale-use')?.addEventListener('click',()=>{if(latest?.plan==='Scale')applyRecommendation(false);});
+    function applyRecommendation(selectPlan=true) {
       if (!latest || !inquiry) return;
       const selected = document.querySelector(`.plan-select[data-plan="${latest.plan}"]`);
       // Trigger existing V9 pricing selection (updates its plan recommendation)
-      if (selected) selected.click();
+      if (selected&&selectPlan!==false) selected.click();
       const mapping = {
         part:'Up to 20 hours',full:'Around 40 hours',team:'Multiple roles / team'
       };

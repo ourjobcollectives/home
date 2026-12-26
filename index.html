@@ -19,8 +19,10 @@
   <script src="js/tjc-config.js" defer></script>
   <script src="js/tjc-careers-stories.js?v=11" defer></script>
   <script src="js/v9-enhancements.js?v=1" defer></script>
-  <script src="js/v9-2-assessment-transparency.js?v=3" defer></script>
-<link rel="stylesheet" href="css/collectives-access.css?v=1"><script defer src="js/collectives-access.js?v=1"></script><link rel="stylesheet" href="css/atmosphere-host.css?v=4"><script defer src="assets/atmosphere/2.0.0/atmosphere.js"></script><script defer src="js/atmosphere-host.js?v=3"></script>  <script src="js/specialist-upgrade.js?v=1" defer></script>
+  <script src="js/v9-2-assessment-transparency.js?v=4" defer></script>
+<link rel="stylesheet" href="css/collectives-access.css?v=1"><script defer src="js/collectives-access.js?v=1"></script><link rel="stylesheet" href="css/atmosphere-host.css?v=4"><script defer src="assets/atmosphere/2.0.0/atmosphere.js"></script><script defer src="js/atmosphere-host.js?v=3"></script>  <script src="js/specialist-upgrade.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/service-fit-release.css?v=20261227">
+  <script defer src="js/nexus-preloader.js?v=20261227"></script>
 </head>
 <body>
   <canvas class="contour-background" id="contour-background" aria-hidden="true"></canvas>
@@ -121,13 +123,14 @@
       <div class="tjc-match-intro reveal">
         <p class="section-label">Find your ideal VA setup</p>
         <div class="tjc-match-heading">
-          <div><h2 id="tjc-match-title">You bring the work.<br><span>We'll help you find the fit.</span></h2><p>Three quick choices. A practical starting recommendation. No sign-up, no booking, no information sent.</p></div>
+          <div><h2 id="tjc-match-title">You bring the work.<br><span>We'll help you find the fit.</span></h2><p>Three quick choices, one at a time. Discover a practical starting recommendation without signing up, booking, or sending information.</p></div>
           <span class="tjc-match-tag" aria-hidden="true">✳&nbsp; YOUR WORK, YOUR WAY</span>
         </div>
       </div>
       <div class="tjc-match-shell">
         <form class="tjc-match-form" id="tjc-match-form" aria-label="VA service fit assessment">
-          <fieldset class="tjc-match-fieldset"><legend><b>01</b> What kind of support would help most?</legend>
+          <div class="fit-progress" id="fit-progress" hidden aria-label="Assessment progress"><p id="fit-step-label" aria-live="polite">Step 1 of 3 · Your needs</p><ol><li aria-current="step">Support</li><li>Capacity</li><li>Schedule</li></ol></div>
+          <fieldset class="tjc-match-fieldset" data-fit-step="0"><legend tabindex="-1"><b>01</b> What kind of support would help most?</legend>
             <div class="tjc-match-choice-grid tjc-match-roles">
               <label class="tjc-match-choice"><input type="radio" name="matchRole" value="admin" required><span><strong>Admin &amp; operations</strong><small>Inbox, scheduling, research, projects</small></span><i aria-hidden="true">↗</i></label>
               <label class="tjc-match-choice"><input type="radio" name="matchRole" value="sales"><span><strong>Sales &amp; CRM</strong><small>Leads, follow-ups, pipeline updates</small></span><i aria-hidden="true">↗</i></label>
@@ -137,18 +140,24 @@
               <label class="tjc-match-choice tjc-match-choice-wide"><input type="radio" name="matchRole" value="multi"><span><strong>A mix of roles / a growing team</strong><small>Support across two or more specialist functions</small></span><i aria-hidden="true">↗</i></label>
             </div>
           </fieldset>
-          <fieldset class="tjc-match-fieldset"><legend><b>02</b> How much help do you need each week?</legend>
+          <fieldset class="tjc-match-fieldset" data-fit-step="1"><legend tabindex="-1"><b>02</b> How much help do you need each week?</legend>
             <div class="tjc-match-choice-grid tjc-match-hours">
               <label class="tjc-match-choice"><input type="radio" name="matchHours" value="part" required><span><strong>Up to 20 hours</strong><small>Part-time support</small></span></label>
-              <label class="tjc-match-choice"><input type="radio" name="matchHours" value="full"><span><strong>Around 40 hours</strong><small>Dedicated weekly capacity</small></span></label>
-              <label class="tjc-match-choice"><input type="radio" name="matchHours" value="team"><span><strong>More than one person</strong><small>Coordinated team coverage</small></span></label>
+              <label class="tjc-match-choice"><input type="radio" name="matchHours" value="full" required><span><strong>Around 40 hours</strong><small>Dedicated weekly capacity</small></span></label>
+              <label class="tjc-match-choice"><input type="radio" name="matchHours" value="team" required><span><strong>More than one person</strong><small>Coordinated team coverage</small></span></label>
             </div>
+            <p class="tjc-match-small" id="fit-capacity-note" hidden></p>
           </fieldset>
-          <div class="tjc-match-fieldset"><label class="tjc-match-label" for="match-timezone"><b>03</b> What schedule works best? <span>(optional)</span></label>
+          <div class="tjc-match-fieldset" data-fit-step="2"><label class="tjc-match-label" for="match-timezone" tabindex="-1"><b>03</b> What schedule works best? <span>(optional)</span></label>
             <select id="match-timezone" name="matchTimezone"><option value="">Flexible / not sure yet</option><option value="US Eastern Time">US Eastern Time</option><option value="US Central Time">US Central Time</option><option value="US Mountain Time">US Mountain Time</option><option value="US Pacific Time">US Pacific Time</option><option value="Canada Atlantic Time">Canada Atlantic Time</option><option value="Philippine daytime">Philippine daytime</option><option value="Other / not sure yet">Other / not sure yet</option></select>
             <p class="tjc-match-small">Schedules and availability are confirmed before placement.</p>
           </div>
-          <button class="button button-primary tjc-match-submit" type="submit">Show my VA fit <span aria-hidden="true">↗</span></button>
+          <div class="fit-actions">
+            <button class="button button-secondary fit-back" type="button" id="fit-back" hidden>Back</button>
+            <button class="button button-primary fit-next" type="button" id="fit-next" hidden>Continue <span aria-hidden="true">↗</span></button>
+            <button class="button button-primary tjc-match-submit" type="submit">Show my VA fit <span aria-hidden="true">↗</span></button>
+          </div>
+          <noscript><style>.tjc-match-submit{display:none!important}</style><p>Enable JavaScript for the interactive fit check, or <a href="#pricing">compare plans</a> below.</p></noscript>
           <p class="tjc-match-privacy">This check runs entirely in your browser. Your selections are not sent, saved, or shared.</p>
         </form>
         <aside class="tjc-match-result" id="tjc-match-result" aria-live="polite" aria-atomic="true">
@@ -256,22 +265,36 @@
 
     <section class="pricing section" id="pricing" aria-labelledby="pricing-heading">
       <div class="pricing-heading reveal"><div><p class="section-label">Plans &amp; pricing</p><h2 id="pricing-heading">Start where your business is.</h2></div><p>USD starting prices for defined generalist and individually scoped specialist support. We confirm role requirements, availability, scope and pricing in a written proposal after discovery.</p></div>
+      <div class="price-fit-callout"><div><strong>Not sure which plan suits you?</strong><p>Start with your workload and support needs. We'll suggest only the plan that matches.</p></div><a class="button button-primary" href="#va-match">Find my VA fit <span aria-hidden="true">↗</span></a></div>
+      <details class="price-comparison" id="compare-plans">
+        <summary><span><strong>Compare all plans</strong><small>Foundation · Growth · Specialist · Scale</small></span><span class="disclosure-chevron" aria-hidden="true">⌄</span></summary>
       <div class="pricing-grid">
         <article class="price-card reveal" data-plan-card="Foundation"><p class="plan-type">Part-time generalist partner</p><h3>Foundation</h3><p class="price">$995 <span>USD / month</span></p><p class="plan-capacity">20 planned hours / week</p><ul><li>Executive support</li><li>Inbox and calendar</li><li>CRM updates</li><li>Basic reporting</li></ul><a class="button button-secondary plan-select" data-plan="Foundation" href="#inquiry">Choose Foundation <span aria-hidden="true">↗</span></a></article>
         <article class="price-card featured reveal" data-plan-card="Growth"><p class="popular-badge">Full-time support</p><p class="plan-type">Dedicated generalist partner</p><h3>Growth</h3><p class="price">$1,595 <span>USD / month</span></p><p class="plan-capacity">40 planned hours / week</p><ul><li>Foundation support categories</li><li>Project coordination</li><li>Social media support</li><li>CRM pipeline management</li><li>Escalation &amp; continuity planning</li><li>Upgrade the same role to Specialist for +$355/month</li></ul><a class="button button-primary plan-select" data-plan="Growth" href="#inquiry">Choose Growth <span aria-hidden="true">↗</span></a></article>
         <article class="price-card reveal" data-plan-card="Specialist"><p class="plan-type">Growth + specialist upgrade</p><h3>Specialist</h3><p class="price"><span>From</span> $1,950 <span>USD / month</span></p><p class="plan-capacity">One upgraded role; 40 planned hours/week for standard scope</p><ul><li>Growth $1,595 + $355 specialist upgrade</li><li>Specialized or advanced responsibilities</li><li>Experience and skill requirements assessed</li><li>Role-specific deliverables</li><li>Complex or unusually costly roles require a separate written quote</li></ul><a class="button button-secondary plan-select" data-plan="Specialist" href="#inquiry">Discuss Specialist <span aria-hidden="true">↗</span></a></article>
-        <article class="price-card reveal" data-plan-card="Scale"><p class="plan-type">Managed operations team</p><h3>Scale</h3><p class="price"><span>From</span> $3,200 <span>USD / month</span></p><p class="plan-capacity">2–4 roles, capacity scoped per role</p><ul><li>2 roles from $3,200</li><li>3 roles from $4,700</li><li>4 roles from $6,200</li><li>+$355/month for each existing role upgraded to Specialist</li><li>Coordinated oversight and reporting</li><li>Each role individually costed; scope and availability confirmed before commitment</li></ul><a class="button button-secondary plan-select" data-plan="Scale" href="#inquiry">Discuss Scale <span aria-hidden="true">↗</span></a></article>
+        <article class="price-card reveal" data-plan-card="Scale"><p class="plan-type">Managed operations team</p><h3>Scale</h3><p class="price"><span>From</span> $3,200 <span>USD / month</span></p><p class="plan-capacity">2–4 roles, capacity scoped per role</p><ul><li>2 roles from $3,200</li><li>3 roles from $4,700</li><li>4 roles from $6,200</li><li>+$355/month for each existing role upgraded to Specialist</li><li>Coordinated oversight and reporting</li><li>Each role individually costed; scope and availability confirmed before commitment</li></ul><a class="button button-secondary plan-select" data-plan="Scale" href="#inquiry">Discuss Scale <span aria-hidden="true">↗</span></a><a class="scale-config-link" href="#scale-config" data-scale-open>Customize your team ↗</a></article>
       </div>
-      <div class="specialist-calculator" aria-labelledby="specialist-title">
-  <div><p class="section-label">Customize Scale</p><h3 id="specialist-title">Build your team estimate</h3><p>Each specialist upgrade adds $355/month to an existing role. It does not add a new team member.</p></div>
-  <div class="specialist-controls">
-    <label for="scale-size">Team size<select id="scale-size"><option value="2">2 roles</option><option value="3">3 roles</option><option value="4">4 roles</option></select></label>
-    <label for="scale-specialists">Specialist upgrades<select id="scale-specialists"><option value="0">0 upgrades</option><option value="1">1 upgrade</option><option value="2">2 upgrades</option></select></label>
-    <div class="specialist-total" role="status" aria-live="polite"><span>Estimated monthly total</span><strong id="scale-total">$3,200 USD</strong><small id="scale-breakdown">$3,200 base + $0 upgrades</small></div>
-    <button type="button" class="button button-secondary" id="scale-use">Discuss this Scale team</button>
-  </div>
-  <p class="specialist-disclaimer">Planning estimate only. Role scope, unusually costly specialist requirements, hours and availability are confirmed in writing before engagement.</p>
-</div>
+      </details>
+      <details class="scale-config" id="scale-config">
+        <summary><span><strong>Customize Scale</strong><small>Estimate a 2–4 role team and specialist upgrades</small></span><span class="disclosure-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="specialist-calculator" aria-labelledby="specialist-title">
+          <div class="scale-builder">
+            <p class="section-label">Your team, your scope</p>
+            <h3 id="specialist-title" tabindex="-1">Build your team estimate</h3>
+            <p>Start with your team size. Add specialist upgrades only where you need advanced expertise.</p>
+            <div class="specialist-controls">
+              <label for="scale-size"><span class="scale-step">01 · TEAM SIZE</span><strong>How many roles?</strong><select id="scale-size"><option value="2">2 roles</option><option value="3">3 roles</option><option value="4">4 roles</option></select><small>Every role is individually scoped.</small></label>
+              <label for="scale-specialists"><span class="scale-step">02 · SPECIALIST UPGRADES</span><strong>How many need specialist skills?</strong><select id="scale-specialists"><option value="0">0 upgrades</option><option value="1">1 upgrade</option><option value="2">2 upgrades</option></select><small>+$355/month per upgraded existing role, not additional headcount.</small></label>
+            </div>
+          </div>
+          <div class="scale-summary">
+            <span class="scale-step">03 · YOUR ESTIMATE</span>
+            <div class="specialist-total" role="status" aria-live="polite" aria-atomic="true"><span>Estimated monthly total</span><strong id="scale-total">$3,200 USD</strong><small id="scale-breakdown">$3,200 base + $0 upgrades</small></div>
+            <button type="button" class="button button-primary" id="scale-use">Discuss this Scale team <span aria-hidden="true">↗</span></button>
+            <p class="specialist-disclaimer">Planning estimate only. Role scope, unusually costly specialist requirements, hours and availability are confirmed in writing before engagement.</p>
+          </div>
+        </div>
+      </details>
 <p class="tjc-pricing-fit">Unsure which plan matches your workload? <a href="#va-match">Try the 60-second VA fit check ↗</a></p>
       <p class="pricing-selection-status" role="status" aria-live="polite">Choose a package to discuss. Pricing and deliverables are confirmed in a written proposal.</p>
       <p class="pricing-note">USD planning prices, not binding quotes. Foundation and Growth are generalist rates, subject to role fit and cost validation. Weekly allocations average approximately 86.7 and 173.3 hours per month respectively, based on 52 weeks / 12 months; actual monthly hours vary and are not guaranteed. The standard Specialist upgrade costs $355/month for each existing Growth or Scale role; Growth Specialist totals $1,950/month, and Scale totals its base rate plus $355 times the number of upgraded roles. A separate additional role is quoted separately. Unusually costly or complex specialist requirements require a written quote. All rates are subject to role fit and availability. Hours do not imply 24/7 availability. Tool subscriptions, specialized services, taxes, overtime, scheduling, holidays, billing cadence, cancellation and coverage arrangements are confirmed in the proposal or agreement. The quote specifies the billing currency. <a href="https://ourcollectives.github.io/home/pricing.html">See The Collectives pricing overview</a>.</p>
