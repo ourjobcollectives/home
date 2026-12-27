@@ -10,22 +10,12 @@
 .fit-actions .fit-back{flex:0 0 auto}
 .fit-actions .button-primary{min-width:144px}
 .tjc-match-fieldset legend:focus,.tjc-match-label:focus,#specialist-title:focus{outline:none}
-.price-fit-callout{display:flex;gap:20px;justify-content:space-between;align-items:center;background:var(--at-surface,var(--white));border:1px solid var(--at-border,var(--line));padding:22px 24px;border-radius:18px;margin-bottom:18px;color:var(--at-text,var(--navy))}
-.price-fit-callout strong{font-size:20px;line-height:1.25}
-.price-fit-callout p{font-size:14px;color:var(--at-muted,var(--muted));margin:7px 0 0;max-width:58ch}
-.price-fit-callout .button{flex:0 0 auto}
-.price-comparison,.scale-config{margin:14px 0;border:1px solid var(--at-border,var(--line));border-radius:18px;background:var(--at-surface,var(--white));color:var(--at-text,var(--navy));overflow:clip}
-.price-comparison>summary,.scale-config>summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 24px;cursor:pointer;font-weight:800;list-style:none}
-.price-comparison>summary::-webkit-details-marker,.scale-config>summary::-webkit-details-marker{display:none}
-.price-comparison>summary>span:first-child,.scale-config>summary>span:first-child{display:grid;gap:3px;min-width:0}
-.price-comparison>summary small,.scale-config>summary small{font-size:13px;font-weight:500;color:var(--at-muted,var(--muted))}
-.disclosure-chevron{font-size:22px;width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border:1px solid var(--at-border,var(--line));border-radius:50%;transition:transform .2s ease}
-details[open]>summary .disclosure-chevron{transform:rotate(180deg)}
-.price-comparison>summary:focus-visible,.scale-config>summary:focus-visible{outline-offset:-4px}
-.price-comparison .pricing-grid{padding:0 12px 12px;gap:12px}
-.price-comparison .price-card{min-width:0}
+.price-fit-action{position:relative;z-index:2;display:flex;justify-content:center;margin:28px 0 30px}
+.price-fit-action .button{max-width:100%;min-height:48px;white-space:normal;text-align:center;gap:10px}
+.pricing-grid .price-card{min-width:0}
+.scale-config{position:relative;z-index:2;margin:14px 0;border:1px solid var(--at-border,var(--line));border-radius:18px;background:var(--at-surface,var(--white));color:var(--at-text,var(--navy));overflow:clip}
 .scale-config-link{display:block;margin-top:10px;font-size:13px;color:var(--at-accent,#2474ED);font-weight:800;text-align:center}
-.specialist-calculator{margin:0;padding:0;border:0;border-top:1px solid var(--at-border,var(--line));background:transparent;border-radius:0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.85fr);gap:0}
+.specialist-calculator{margin:0;padding:0;border:0;background:transparent;border-radius:0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.85fr);gap:0}
 .scale-builder{min-width:0;padding:clamp(20px,3vw,34px)}
 .scale-builder>.section-label{margin:0 0 9px}
 .specialist-calculator h3{font-size:clamp(24px,2.7vw,35px);margin:0 0 9px;text-wrap:balance}
@@ -45,8 +35,7 @@ details[open]>summary .disclosure-chevron{transform:rotate(180deg)}
 :root[data-theme=dark] .fit-progress li{color:#B8C3E0}
 :root[data-theme=dark] .fit-progress li[aria-current="step"],:root[data-theme=dark] .fit-progress li.is-complete{color:#F5F6FF}
 @media(max-width:950px){.specialist-controls{grid-template-columns:1fr}.specialist-controls label strong{min-height:auto}}
-@media(max-width:720px){.price-fit-callout{align-items:stretch;flex-direction:column;padding:18px}.price-fit-callout .button{width:100%}.price-comparison>summary,.scale-config>summary{padding:16px 18px}.specialist-calculator{grid-template-columns:1fr}.scale-summary{border-left:0;border-top:1px solid var(--at-border,var(--line))}.specialist-controls{grid-template-columns:1fr}.price-comparison .pricing-grid{padding:0 10px 10px}.fit-actions .button-primary{min-width:130px}}
-@media(prefers-reduced-motion:reduce){.disclosure-chevron{transition:none!important}}
+@media(max-width:720px){.price-fit-action{margin:20px 0 24px}.price-fit-action .button{width:100%}.specialist-calculator{grid-template-columns:1fr}.scale-summary{border-left:0;border-top:1px solid var(--at-border,var(--line))}.specialist-controls{grid-template-columns:1fr}.fit-actions .button-primary{min-width:130px}}
 
 /* Branded handoff. No permanent interstitial; original links remain real URLs. */
 .nexus-handoff{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#090c1b;color:#f6f7ff;text-align:center;pointer-events:none}

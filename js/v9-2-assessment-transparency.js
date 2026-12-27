@@ -99,10 +99,9 @@
     // Open the actual Scale estimator when recommended instead of showing every package.
     const openScale=()=>{
       const config=document.getElementById('scale-config');
-      if(config){config.open=true;config.scrollIntoView({behavior:scrollBehavior(),block:'start'});document.getElementById('specialist-title')?.focus({preventScroll:true});}
+      if(config){config.scrollIntoView({behavior:scrollBehavior(),block:'start'});document.getElementById('specialist-title')?.focus({preventScroll:true});}
     };
     document.querySelectorAll('[data-scale-open]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();openScale();}));
-    if(location.hash==='#scale-config')document.getElementById('scale-config').open=true;
     matchForm.addEventListener('submit', event => {
       event.preventDefault();
       if (steps.length===3&&step!==2){goNext();return;}

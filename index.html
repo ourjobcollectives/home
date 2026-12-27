@@ -19,9 +19,9 @@
   <script src="js/tjc-config.js" defer></script>
   <script src="js/tjc-careers-stories.js?v=11" defer></script>
   <script src="js/v9-enhancements.js?v=1" defer></script>
-  <script src="js/v9-2-assessment-transparency.js?v=4" defer></script>
+  <script src="js/v9-2-assessment-transparency.js?v=5" defer></script>
 <link rel="stylesheet" href="css/collectives-access.css?v=1"><script defer src="js/collectives-access.js?v=1"></script><link rel="stylesheet" href="css/atmosphere-host.css?v=4"><script defer src="assets/atmosphere/2.0.0/atmosphere.js"></script><script defer src="js/atmosphere-host.js?v=3"></script>  <script src="js/specialist-upgrade.js?v=2" defer></script>
-  <link rel="stylesheet" href="css/service-fit-release.css?v=20261227">
+  <link rel="stylesheet" href="css/service-fit-release.css?v=20261228">
   <script defer src="js/nexus-preloader.js?v=20261227"></script>
 </head>
 <body>
@@ -265,18 +265,16 @@
 
     <section class="pricing section" id="pricing" aria-labelledby="pricing-heading">
       <div class="pricing-heading reveal"><div><p class="section-label">Plans &amp; pricing</p><h2 id="pricing-heading">Start where your business is.</h2></div><p>USD starting prices for defined generalist and individually scoped specialist support. We confirm role requirements, availability, scope and pricing in a written proposal after discovery.</p></div>
-      <div class="price-fit-callout"><div><strong>Not sure which plan suits you?</strong><p>Start with your workload and support needs. We'll suggest only the plan that matches.</p></div><a class="button button-primary" href="#va-match">Find my VA fit <span aria-hidden="true">↗</span></a></div>
-      <details class="price-comparison" id="compare-plans">
-        <summary><span><strong>Compare all plans</strong><small>Foundation · Growth · Specialist · Scale</small></span><span class="disclosure-chevron" aria-hidden="true">⌄</span></summary>
-      <div class="pricing-grid">
+      <div class="pricing-grid" id="compare-plans" aria-label="Compare all four plans">
         <article class="price-card reveal" data-plan-card="Foundation"><p class="plan-type">Part-time generalist partner</p><h3>Foundation</h3><p class="price">$995 <span>USD / month</span></p><p class="plan-capacity">20 planned hours / week</p><ul><li>Executive support</li><li>Inbox and calendar</li><li>CRM updates</li><li>Basic reporting</li></ul><a class="button button-secondary plan-select" data-plan="Foundation" href="#inquiry">Choose Foundation <span aria-hidden="true">↗</span></a></article>
         <article class="price-card featured reveal" data-plan-card="Growth"><p class="popular-badge">Full-time support</p><p class="plan-type">Dedicated generalist partner</p><h3>Growth</h3><p class="price">$1,595 <span>USD / month</span></p><p class="plan-capacity">40 planned hours / week</p><ul><li>Foundation support categories</li><li>Project coordination</li><li>Social media support</li><li>CRM pipeline management</li><li>Escalation &amp; continuity planning</li><li>Upgrade the same role to Specialist for +$355/month</li></ul><a class="button button-primary plan-select" data-plan="Growth" href="#inquiry">Choose Growth <span aria-hidden="true">↗</span></a></article>
         <article class="price-card reveal" data-plan-card="Specialist"><p class="plan-type">Growth + specialist upgrade</p><h3>Specialist</h3><p class="price"><span>From</span> $1,950 <span>USD / month</span></p><p class="plan-capacity">One upgraded role; 40 planned hours/week for standard scope</p><ul><li>Growth $1,595 + $355 specialist upgrade</li><li>Specialized or advanced responsibilities</li><li>Experience and skill requirements assessed</li><li>Role-specific deliverables</li><li>Complex or unusually costly roles require a separate written quote</li></ul><a class="button button-secondary plan-select" data-plan="Specialist" href="#inquiry">Discuss Specialist <span aria-hidden="true">↗</span></a></article>
         <article class="price-card reveal" data-plan-card="Scale"><p class="plan-type">Managed operations team</p><h3>Scale</h3><p class="price"><span>From</span> $3,200 <span>USD / month</span></p><p class="plan-capacity">2–4 roles, capacity scoped per role</p><ul><li>2 roles from $3,200</li><li>3 roles from $4,700</li><li>4 roles from $6,200</li><li>+$355/month for each existing role upgraded to Specialist</li><li>Coordinated oversight and reporting</li><li>Each role individually costed; scope and availability confirmed before commitment</li></ul><a class="button button-secondary plan-select" data-plan="Scale" href="#inquiry">Discuss Scale <span aria-hidden="true">↗</span></a><a class="scale-config-link" href="#scale-config" data-scale-open>Customize your team ↗</a></article>
       </div>
-      </details>
-      <details class="scale-config" id="scale-config">
-        <summary><span><strong>Customize Scale</strong><small>Estimate a 2–4 role team and specialist upgrades</small></span><span class="disclosure-chevron" aria-hidden="true">⌄</span></summary>
+      <div class="price-fit-action">
+        <a class="button button-secondary" href="#va-match">Not sure which plan suits you? <span aria-hidden="true">↗</span></a>
+      </div>
+      <section class="scale-config" id="scale-config" aria-labelledby="specialist-title">
         <div class="specialist-calculator" aria-labelledby="specialist-title">
           <div class="scale-builder">
             <p class="section-label">Your team, your scope</p>
@@ -294,8 +292,7 @@
             <p class="specialist-disclaimer">Planning estimate only. Role scope, unusually costly specialist requirements, hours and availability are confirmed in writing before engagement.</p>
           </div>
         </div>
-      </details>
-<p class="tjc-pricing-fit">Unsure which plan matches your workload? <a href="#va-match">Try the 60-second VA fit check ↗</a></p>
+      </section>
       <p class="pricing-selection-status" role="status" aria-live="polite">Choose a package to discuss. Pricing and deliverables are confirmed in a written proposal.</p>
       <p class="pricing-note">USD planning prices, not binding quotes. Foundation and Growth are generalist rates, subject to role fit and cost validation. Weekly allocations average approximately 86.7 and 173.3 hours per month respectively, based on 52 weeks / 12 months; actual monthly hours vary and are not guaranteed. The standard Specialist upgrade costs $355/month for each existing Growth or Scale role; Growth Specialist totals $1,950/month, and Scale totals its base rate plus $355 times the number of upgraded roles. A separate additional role is quoted separately. Unusually costly or complex specialist requirements require a written quote. All rates are subject to role fit and availability. Hours do not imply 24/7 availability. Tool subscriptions, specialized services, taxes, overtime, scheduling, holidays, billing cadence, cancellation and coverage arrangements are confirmed in the proposal or agreement. The quote specifies the billing currency. <a href="https://ourcollectives.github.io/home/pricing.html">See The Collectives pricing overview</a>.</p>
     </section>
